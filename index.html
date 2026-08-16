@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>SPOT BUILD Supply</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: #f5f2ed;
+            color: #1e1e2a;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 1400px;
+            width: 100%;
+        }
+        :root {
+            --bg-body: #f5f2ed;
+            --bg-card: #fff;
+            --bg-header: linear-gradient(145deg, #d95b2b, #b84a1f);
+            --text-primary: #1e1e2a;
+            --text-secondary: #3d3d4a;
+            --border-light: #e8e0d8;
+            --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.10);
+            --badge-bg: rgba(217, 91, 43, 0.10);
+            --badge-color: #b84a1f;
+            --input-border: #d5ccc2;
+            --input-focus: #d95b2b;
+            --contact-info-bg: linear-gradient(135deg, #f5f2ed, #ede7df);
+            --contact-form-bg: #fcfaf7;
+            --footer-border: #dfd6cc;
+            --tagline-opacity: 0.9;
+            --header-text: #fff;
+            --selected-border: #25D366;
+            --selected-bg: rgba(37, 211, 102, 0.08);
+            --qty-bg: #f0ebe4;
+            --qty-color: #1e1e2a;
+        }
+        body.dark-mode {
+            --bg-body: #18181f;
+            --bg-card: #24242e;
+            --bg-header: linear-gradient(145deg, #b34a1e, #8f3a16);
+            --text-primary: #ececec;
+            --text-secondary: #b8b8c8;
+            --border-light: #33333f;
+            --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.6);
+            --badge-bg: rgba(217, 91, 43, 0.25);
+            --badge-color: #f09a7a;
+            --input-border: #444450;
+            --input-focus: #f07a4a;
+            --contact-info-bg: linear-gradient(135deg, #1f1f2a, #2a2a36);
+            --contact-form-bg: #1e1e28;
+            --footer-border: #33333f;
+            --tagline-opacity: 0.7;
+            --header-text: #f0ece6;
+            --selected-border: #25D366;
+            --selected-bg: rgba(37, 211, 102, 0.15);
+            --qty-bg: #33333f;
+            --qty-color: #ececec;
+        }
+        header {
+            background: var(--bg-header);
+            padding: 1rem 1.8rem;
+            border-radius: 40px 40px 20px 20px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+            margin-bottom: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--header-text);
+            transition: background 0.3s;
+        }
+        .header-left h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .header-left h1 i {
+            color: #ffd966;
+        }
+        .header-left .tagline {
+            font-style: italic;
+            font-weight: 300;
+            font-size: 0.9rem;
+            opacity: var(--tagline-opacity);
+            margin-top: 0.1rem;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-btn,
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 60px;
+            padding: 0.5rem 1.4rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        .nav-btn:hover,
+        .theme-toggle:hover {
+            background: #fff;
+            color: #b84a1f;
+            transform: scale(1.03) translateY(-2px);
+        }
+        .page {
+            display: none;
+            animation: fadePage 0.5s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadePage {
+            0% {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero {
+            text-align: center;
+            background: var(--bg-card);
+            padding: 2rem 1.5rem;
+            border-radius: 40px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+            transition: background 0.3s;
+        }
+        .hero h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--text-primary), #d95b2b, var(--text-primary));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 4s ease infinite;
+        }
+        @keyframes gradientText {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        .hero p {
+            max-width: 720px;
+            margin: 0.8rem auto 0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+        .search-section {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.7rem 1.2rem;
+            border-radius: 60px;
+            border: 2px solid var(--input-border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 4px rgba(217, 91, 43, 0.15);
+        }
+        .location-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--input-border);
+            border-radius: 60px;
+            padding: 0.7rem 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            white-space: nowrap;
+        }
+        .location-btn:hover {
+            border-color: var(--input-focus);
+            background: var(--badge-bg);
+        }
+        .location-btn i {
+            color: #d95b2b;
+        }
+        .location-perm-box {
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 1.2rem 1.8rem;
+            margin: 0.8rem 0 1.2rem;
+            border: 2px solid var(--input-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+        .location-perm-box span {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        .location-perm-box .btn-loc-perm {
+            background: var(--badge-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .location-perm-box .btn-loc-perm:hover {
+            background: #d95b2b;
+            color: #fff;
+            border-color: #d95b2b;
+        }
+        .iframe-map {
+            width: 100%;
+            height: 200px;
+            border-radius: 28px;
+            border: 2px solid var(--border-light);
+            margin-top: 0.8rem;
+            overflow: hidden;
+        }
+        .iframe-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .shop-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 1.2rem 0 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-bottom: 4px solid #d95b2b;
+            padding-bottom: 0.4rem;
+            width: fit-content;
+        }
+        .shop-title i {
+            color: #d95b2b;
+        }
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 1.2rem 0.8rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s;
+            user-select: none;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .product-card.selected {
+            border-color: var(--selected-border);
+            background: var(--selected-bg);
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.12), var(--shadow-lg);
+        }
+        .product-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #25D366;
+            background: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(37, 211, 102, 0.25);
+        }
+        body.dark-mode .product-card.selected::after {
+            background: #1e1e28;
+        }
+        .product-card .product-image {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 24px;
+            background: var(--bg-body);
+            padding: 0.4rem;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.04) rotate(-2deg);
+            border-color: #d95b2b;
+        }
+        .product-card h3 {
+            margin: 0.6rem 0 0.1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .product-card .price {
+            font-weight: 700;
+            color: #b84a1f;
+            font-size: 1.2rem;
+            margin: 0.1rem 0 0.3rem;
+        }
+        .product-card .chat-badge {
+            background: var(--badge-bg);
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--badge-color);
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .product-card:hover .chat-badge {
+            background: #d95b2b;
+            color: #fff;
+            border-color: #d95b2b;
+        }
+        .product-card.selected .chat-badge {
+            background: #25D366;
+            color: #fff;
+            border-color: #25D366;
+        }
+        .category-badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--badge-color);
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.15rem 0.7rem;
+            border-radius: 60px;
+            margin-top: 0.2rem;
+        }
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.4rem;
+            background: var(--qty-bg);
+            padding: 0.2rem 0.6rem;
+            border-radius: 60px;
+            border: 1px solid var(--border-light);
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .product-card.selected .qty-selector {
+            opacity: 1;
+            max-height: 60px;
+            padding: 0.2rem 0.6rem;
+            margin-top: 0.4rem;
+        }
+        .qty-selector button {
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--qty-color);
+            cursor: pointer;
+            padding: 0 0.4rem;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .qty-selector button:hover {
+            background: var(--badge-bg);
+            color: #d95b2b;
+        }
+        .qty-selector span {
+            min-width: 24px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--qty-color);
+        }
+        .product-card .item-qty-display {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+        .selection-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-top: 2px solid var(--selected-border);
+            padding: 0.8rem 1.5rem;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            transition: background 0.3s;
+        }
+        .selection-bar.active {
+            display: flex;
+        }
+        .selection-bar .count-info {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .selection-bar .count-info i {
+            color: #25D366;
+        }
+        .selection-bar .count-info span {
+            color: #25D366;
+            font-size: 1.2rem;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .btn-go-chat {
+            background: linear-gradient(135deg, #25D366, #1da85c);
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-go-chat:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        }
+        .btn-clear-selection {
+            background: var(--badge-bg);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-clear-selection:hover {
+            background: #d95b2b;
+            color: #fff;
+            border-color: #d95b2b;
+        }
+        .contact-page {
+            background: var(--bg-card);
+            border-radius: 40px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            max-width: 1000px;
+            margin: 0 auto;
+            transition: background 0.3s;
+        }
+        .contact-page h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-primary);
+            margin-bottom: 1.2rem;
+        }
+        .contact-page h2 i {
+            color: #d95b2b;
+        }
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: stretch;
+        }
+        .contact-info {
+            flex: 1 1 260px;
+            background: var(--contact-info-bg);
+            padding: 1.5rem;
+            border-radius: 32px;
+            border: 1px solid var(--border-light);
+        }
+        .product-preview {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .product-preview .preview-image {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 24px;
+            background: var(--bg-body);
+            padding: 0.3rem;
+            border: 2px solid var(--border-light);
+        }
+        .product-preview .info {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+        .product-preview .info span {
+            display: block;
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .contact-form {
+            flex: 2 1 320px;
+            background: var(--contact-form-bg);
+            padding: 1.5rem;
+            border-radius: 32px;
+            border: 1px solid var(--border-light);
+        }
+        .contact-form h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+        .contact-form label {
+            font-weight: 600;
+            display: block;
+            margin: 0.6rem 0 0.2rem;
+            color: var(--text-primary);
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--input-border);
+            border-radius: 60px;
+            font-size: 1rem;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        .contact-form textarea {
+            border-radius: 24px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 4px rgba(217, 91, 43, 0.08);
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #25D366, #1da85c);
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.7rem 2rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .submit-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+            color: #b84a1f;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 60px;
+        }
+        .back-link:hover {
+            background: rgba(217, 91, 43, 0.06);
+            transform: translateX(-4px);
+        }
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--footer-border);
+            padding-top: 1.5rem;
+            width: 100%;
+            padding-bottom: 5rem;
+        }
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s ease infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .loc-status {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+        }
+        .delivery-info {
+            background: var(--badge-bg);
+            border-radius: 16px;
+            padding: 0.6rem 1rem;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border-left: 4px solid #d95b2b;
+        }
+        .delivery-info strong {
+            color: #b84a1f;
+        }
+        .delivery-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadePage 0.3s ease;
+        }
+        .delivery-popup-content {
+            background: var(--bg-card);
+            border-radius: 40px;
+            padding: 2rem 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border: 2px solid var(--selected-border);
+        }
+        .delivery-popup-content h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        .delivery-popup-content .delivery-rule {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        .delivery-popup-content .delivery-rule:last-child {
+            border-bottom: none;
+        }
+        .delivery-popup-content .total-row {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #b84a1f;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border-light);
+        }
+        .delivery-popup-content .btn-proceed {
+            background: linear-gradient(135deg, #25D366, #1da85c);
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.7rem 2.5rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            margin-top: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .delivery-popup-content .btn-proceed:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        }
+        .delivery-popup-content .btn-cancel {
+            background: var(--badge-bg);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            margin-top: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .delivery-popup-content .btn-cancel:hover {
+            background: #d95b2b;
+            color: #fff;
+            border-color: #d95b2b;
+        }
+        .message-preview {
+            background: var(--bg-body);
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+            max-height: 300px;
+            overflow-y: auto;
+            text-align: left;
+        }
+        @media screen and (max-width: 992px) {
+            .shop-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media screen and (max-width: 640px) {
+            .shop-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .product-card .product-image {
+                width: 90px;
+                height: 90px;
+            }
+            .header-left h1 {
+                font-size: 1.4rem;
+            }
+            .hero h2 {
+                font-size: 1.7rem;
+            }
+            .selection-bar {
+                padding: 0.6rem 1rem;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .location-perm-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .delivery-popup-content {
+                padding: 1.5rem;
+            }
+        }
+        @media screen and (max-width: 420px) {
+            .shop-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1><i class="fas fa-hard-hat"></i> SPOT BUILD SUPPLY</h1>
+                <div class="tagline"><i class="fas fa-wrench"></i> Tools • Safety • Plumbing • Construction</div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="homeNavBtn"><i class="fas fa-house"></i> <span>Home</span></button>
+                <button class="nav-btn" id="contactNavBtn"><i class="fas fa-envelope"></i> <span>Contact</span></button>
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> <span>Theme</span></button>
+            </div>
+        </header>
+
+        <div class="page active" id="homePage">
+            <div class="hero">
+                <h2>Built for the Jobsite. <i class="fas fa-tools"></i></h2>
+                <p>Quality hardware, professional tools, and reliable construction solutions — from pipe clamps to safety gear. SPOT Jobsite Supply delivers what you need, when you need it.</p>
+            </div>
+
+            <div class="search-section">
+                <input class="search-box" id="searchInput" type="text" placeholder="🔍 Search products...">
+                <button class="location-btn" id="locationBtn"><i class="fas fa-map-pin"></i> Store location</button>
+            </div>
+
+            <div class="location-perm-box" id="locationPermBox">
+                <span><i class="fas fa-location-dot"></i> Share location for delivery & store info</span>
+                <button class="btn-loc-perm" id="locPermBtn"><i class="fas fa-share"></i> Allow location</button>
+                <span class="loc-status" id="locStatus">📍 Not shared yet</span>
+            </div>
+            <div class="iframe-map" id="mapContainer">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2885.8984966361463!2d-79.3715127!3d43.6710808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb50dbe7351d%3A0xc1655dfad0a42f07!2s99%20Howard%20St%2C%20Toronto%2C%20ON%20M4X%201K1%2C%20Canada!5e0!3m2!1sen!2sbr!4v1786813462599!5m2!1sen!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+
+            <h2 class="shop-title"><i class="fas fa-store-alt"></i> Shop</h2>
+            <p style="margin-bottom:0.8rem;color:var(--text-secondary);font-size:0.9rem;"><i class="fas fa-hand-pointer"></i> Click a product to select, then adjust quantity</p>
+
+            <div class="shop-grid" id="productGrid"></div>
+        </div>
+
+        <div class="selection-bar" id="selectionBar">
+            <div class="count-info"><i class="fas fa-shopping-cart"></i> <span id="selectionCount">0</span> product(s) selected</div>
+            <div class="action-buttons">
+                <button class="btn-clear-selection" id="clearSelectionBtn"><i class="fas fa-times"></i> Clear</button>
+                <button class="btn-go-chat" id="goToChatBtn"><i class="fab fa-whatsapp"></i> Go to Chat</button>
+            </div>
+        </div>
+
+        <div class="page" id="contactPage">
+            <div class="contact-page">
+                <h2><i class="fas fa-headset"></i> Contact & Order</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="product-preview">
+                            <img class="preview-image" id="contactImage" src="https://th.bing.com/th/id/OIP.3wF5dXGkLXV9V8i6VjUoJAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="preview" />
+                            <div class="info">
+                                <span id="contactNameDisplay">Selected Products</span>
+                                <span id="contactPriceDisplay" style="font-weight:600;color:#b84a1f;font-size:1rem;">0 items</span>
+                                <span style="font-weight:400;font-size:0.8rem;color:var(--text-secondary);">with quantities</span>
+                            </div>
+                        </div>
+                        <div class="delivery-info" id="deliveryInfoBox">
+                            <strong>🚚 Delivery Rules:</strong><br>
+                            Orders $50+ → $5 delivery<br>
+                            Orders under $50 → $10–$15 delivery<br>
+                            Urgent/same-day → $15–$25
+                        </div>
+                        <p style="margin-top:0.8rem;color:var(--text-primary);border-top:1px solid var(--border-light);padding-top:0.8rem;"><i class="fas fa-store"></i> SPOT Jobsite Supply · 24/7 support</p>
+                        <button class="back-link" id="backToHomeBtn"><i class="fas fa-arrow-left"></i> Back to shop</button>
+                    </div>
+                    <div class="contact-form">
+                        <h3><i class="fab fa-whatsapp" style="color:#25D366;"></i> Order via WhatsApp</h3>
+                        <form id="contactForm">
+                            <label for="name">Your name</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                            <label for="phone">Phone number</label>
+                            <input type="tel" id="phone" placeholder="+1 437 608 2112" required>
+                            <label for="msg">Message / Notes</label>
+                            <textarea id="msg" placeholder="Any special requests..."></textarea>
+                            <div class="message-preview" id="messagePreview"></div>
+                            <button type="submit" class="submit-btn" id="whatsappBtn"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+                        </form>
+                        <p style="margin-top:0.6rem;font-size:0.8rem;color:var(--text-secondary);"><i class="fas fa-lock"></i> Messages sent to +1 437 608 2112</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note"><i class="fas fa-tools"></i> SPOT Jobsite Supply — Pro gear, delivered.</div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // -------- PRODUCT DATA (40 items) - Easily change image links here --------
+            const productsData = [
+                { name: "Pipe/riser clamps", price: "$12", cat: "Plumbing", img: "https://th.bing.com/th/id/OIP.E-2tRstME6zVdg2JwIBFKAHaFM?w=254&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Pipe hangers", price: "$14", cat: "Plumbing", img: "https://th.bing.com/th/id/OIP.XUtiJJkssir_Jf6stecOrQHaHa?w=170&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "PEX tubing cutters", price: "$18", cat: "Plumbing", img: "https://th.bing.com/th/id/OIP.RCeR7YIUvrsONjskF0I6uwHaHa?w=173&h=187&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Basin wrenches", price: "$22", cat: "Plumbing", img: "https://th.bing.com/th/id/OIP.wRerLkmeGITKAHraQnTx5AHaG3?w=224&h=208&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "PVC pipe cutter", price: "$16", cat: "Plumbing", img: "https://th.bing.com/th/id/OIP.S97KbB8FAIPydk_u2idRyAHaHa?w=181&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Pipe threader set", price: "$45", cat: "Plumbing", img: "https://th.bing.com/th/id/OIP.cGcXWmCPx6ww8c-NTUv_vgHaHa?w=192&h=192&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Deburring tools", price: "$15", cat: "Tools", img: "https://th.bing.com/th/id/OIP.hEKOhXp0TwP7qBmbDkNNjgHaHa?w=181&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Caulking guns", price: "$10", cat: "Tools", img: "https://th.bing.com/th/id/OIP.4MxrBf1ZHeUp4waSuvnHqwHaE8?w=194&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Heavy-duty measuring tapes", price: "$20", cat: "Tools", img: "https://th.bing.com/th/id/OIP.9F_7_V6fCSngCOfhaeCqTQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Drywall hand tools", price: "$25", cat: "Tools", img: "https://th.bing.com/th/id/OIP._1e1MQ_xEuM5rB2xNt47qgHaHm?w=184&h=189&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Putty knives set", price: "$18", cat: "Tools", img: "https://th.bing.com/th/id/OIP.lUrLeY6UYpOchPW0hKNMuAHaHI?w=179&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Utility knives", price: "$8", cat: "Tools", img: "https://th.bing.com/th/id/OIP.WuIa_KTZwXt47-lEhMYJJgHaHa?w=187&h=187&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Tile spacers/leveling kits", price: "$12", cat: "Construction", img: "https://th.bing.com/th/id/OIP.PL8EP_WWBNaeQaVgcp11hQHaHa?w=171&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Construction knee pads", price: "$28", cat: "Construction", img: "https://th.bing.com/th/id/OIP.x5lxdqcOYBdIr0Ik7_nBmQHaG4?w=214&h=198&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Tool/storage organizers", price: "$32", cat: "Construction", img: "https://th.bing.com/th/id/OIP._WRg8DyUf8Mfr1i23cW4HQHaF7?w=236&h=189&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Masonry trowel set", price: "$35", cat: "Construction", img: "https://th.bing.com/th/id/OIP.r9xWUF585UNFpa7JK5864gHaFS?w=284&h=203&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Leveling tools", price: "$24", cat: "Construction", img: "https://th.bing.com/th/id/OIP.K3SEUqhFna5uFmVqw4RXjAHaHa?w=174&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Safety harness kit", price: "$55", cat: "Safety", img: "https://th.bing.com/th/id/OIP.5XXZpZQdL2K8jqjX0PHSyQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Door hinges", price: "$9", cat: "Hardware", img: "https://th.bing.com/th/id/OIP.EQ4OT7KQf07xzxRGDsKmGgHaHa?w=196&h=197&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Door closers", price: "$38", cat: "Hardware", img: "https://th.bing.com/th/id/OIP.5KQnQvu-j-mPL8sk_KNQlAHaHa?w=175&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Cabinet hardware", price: "$15", cat: "Hardware", img: "https://th.bing.com/th/id/OIP.xdKNPtHpXqMQGiqb-N8j_AHaE8?w=238&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Furniture brackets", price: "$7", cat: "Hardware", img: "https://th.bing.com/th/id/OIP.n1X1D-wRnHnTPmS1oRqTIAHaHa?w=175&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Locks & deadbolts", price: "$25", cat: "Hardware", img: "https://th.bing.com/th/id/OIP.GmNyYf_SmhX2LecGGM32wQHaGB?w=188&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Drawer slides", price: "$18", cat: "Hardware", img: "https://th.bing.com/th/id/OIP.IoRXh9QABYG08Ez2DpXqHwHaHa?w=188&h=188&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Wire connectors", price: "$6", cat: "Electrical", img: "https://th.bing.com/th/id/OIP.TnxilANTON_hv8sgTN4omAHaHa?w=177&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Electrical tape", price: "$4", cat: "Electrical", img: "https://th.bing.com/th/id/OIP.46PYVAUDvd2LUdsdQucV3gHaHa?w=155&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Outlet covers", price: "$3", cat: "Electrical", img: "https://th.bing.com/th/id/OIP.HK4JcAmksCvRi9VW99t9DgHaJ3?w=122&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Circuit tester", price: "$14", cat: "Electrical", img: "https://th.bing.com/th/id/OIP.2Vc7jVbJgsJXJ2yXzWkZAgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Paint brushes set", price: "$16", cat: "Paint", img: "https://th.bing.com/th/id/OIP.U5-d3AtoqY8vs1VMe3FKJQHaHy?w=180&h=190&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Paint rollers", price: "$12", cat: "Paint", img: "https://th.bing.com/th/id/OIP.bHDxlCP15JlzeLJ-1u_7PAHaHa?w=195&h=195&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Sandpaper assortment", price: "$8", cat: "Paint", img: "https://th.bing.com/th/id/OIP.xFQPYPo6DDMMYgZgEbwHEAHaGp?w=204&h=183&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Paint trays", price: "$5", cat: "Paint", img: "https://th.bing.com/th/id/OIP.utYXJMl3j0XBMzhrCq0pTAHaHa?w=177&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Screwdriver set", price: "$22", cat: "Fasteners", img: "https://th.bing.com/th/id/OIP.1QN6V7BdiYqQz5fY1uIEkAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Wrench set", price: "$30", cat: "Fasteners", img: "https://th.bing.com/th/id/OIP.RSX7eomtpCRRI6cCPBJA-wHaHa?w=196&h=196&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Hammer set", price: "$26", cat: "Fasteners", img: "https://th.bing.com/th/id/OIP.7Jp4NlR5WNfFTp-wbN10nQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Nail assortment", price: "$7", cat: "Fasteners", img: "https://th.bing.com/th/id/OIP.CT7pgtGpfF3XVljKsR68GQHaEl?w=288&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Screw assortment", price: "$6", cat: "Fasteners", img: "https://th.bing.com/th/id/OIP.0MVmNLepb8TzHoiIt26oZgHaGI?w=260&h=215&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Anchor bolts", price: "$10", cat: "Fasteners", img: "https://th.bing.com/th/id/OIP.1qK5M8LhXpJwRjNm2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Washers & nuts set", price: "$8", cat: "Fasteners", img: "https://th.bing.com/th/id/OIP.qHwr7nUQZllO4JGvwqkIDgHaHa?w=177&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" },
+                { name: "Hex key set", price: "$12", cat: "Fasteners", img: "https://th.bing.com/th/id/OIP.4tTBFsIhzYWn0NVtth7f9wHaJU?w=166&h=209&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" }
+            ];
+
+            // -------- render products --------
+            const grid = document.getElementById('productGrid');
+            productsData.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card reveal';
+                card.dataset.name = p.name;
+                card.dataset.price = p.price;
+                card.dataset.image = p.img;
+                card.dataset.qty = '1';
+                card.innerHTML = `
+                    <img class="product-image" src="${p.img}" alt="${p.name}" loading="lazy">
+                    <h3>${p.name}</h3>
+                    <div class="price">${p.price}</div>
+                    <span class="category-badge">${p.cat}</span>
+                    <div class="qty-selector">
+                        <button class="qty-minus" data-name="${p.name}">−</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-plus" data-name="${p.name}">+</button>
+                    </div>
+                    <span class="chat-badge"><i class="fas fa-plus-circle"></i> select</span>
+                `;
+                grid.appendChild(card);
+            });
+
+            // -------- DOM refs --------
+            const homePage = document.getElementById('homePage');
+            const contactPage = document.getElementById('contactPage');
+            const homeNavBtn = document.getElementById('homeNavBtn');
+            const contactNavBtn = document.getElementById('contactNavBtn');
+            const backToHomeBtn = document.getElementById('backToHomeBtn');
+            const contactImage = document.getElementById('contactImage');
+            const contactNameDisplay = document.getElementById('contactNameDisplay');
+            const contactPriceDisplay = document.getElementById('contactPriceDisplay');
+            const contactForm = document.getElementById('contactForm');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const themeToggle = document.getElementById('themeToggle');
+            let selectionBar = document.getElementById('selectionBar');
+            let selectionCount = document.getElementById('selectionCount');
+            let clearSelectionBtn = document.getElementById('clearSelectionBtn');
+            let goToChatBtn = document.getElementById('goToChatBtn');
+            const searchInput = document.getElementById('searchInput');
+            const locPermBtn = document.getElementById('locPermBtn');
+            const locationBtn = document.getElementById('locationBtn');
+            const locStatus = document.getElementById('locStatus');
+            const messagePreview = document.getElementById('messagePreview');
+
+            // -------- state --------
+            const STORAGE_KEYS = { PAGE: 'spot_page', SELECTED: 'spot_selected', THEME: 'spot_theme' };
+            const FIXED_WHATSAPP = '+14376082112';
+            let selectedProducts = [];
+            let userLocation = null;
+            let locationShared = false;
+
+            // -------- fixed bottom selection bar --------
+            function ensureSelectionBar() {
+                if (!selectionBar) {
+                    selectionBar = document.createElement('div');
+                    selectionBar.id = 'selectionBar';
+                    selectionBar.innerHTML = `
+                        <div class="selection-bar-content">
+                            <div class="selection-info">
+                                <strong><span id="selectionCount">0</span> selected</strong>
+                            </div>
+                            <div class="selection-actions">
+                                <button type="button" id="goToChatBtn" class="selection-chat-btn">
+                                    <i class="fas fa-comments"></i> Go to Chat
+                                </button>
+                                <button type="button" id="clearSelectionBtn" class="selection-clear-btn">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(selectionBar);
+                }
+
+                selectionCount = document.getElementById('selectionCount');
+                clearSelectionBtn = document.getElementById('clearSelectionBtn');
+                goToChatBtn = document.getElementById('goToChatBtn');
+
+                if (!document.getElementById('selectionBarMobileFix')) {
+                    const style = document.createElement('style');
+                    style.id = 'selectionBarMobileFix';
+                    style.textContent = `
+                        #selectionBar {
+                            position: fixed;
+                            left: 0;
+                            right: 0;
+                            bottom: 0;
+                            z-index: 9999;
+                            display: none;
+                            padding: 10px 14px;
+                            background: rgba(255,255,255,.98);
+                            border-top: 1px solid #ddd;
+                            box-shadow: 0 -5px 20px rgba(0,0,0,.12);
+                            box-sizing: border-box;
+                        }
+                        #selectionBar.active { display: block; }
+                        .selection-bar-content {
+                            max-width: 1100px;
+                            margin: 0 auto;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 12px;
+                        }
+                        .selection-actions {
+                            display: flex;
+                            gap: 8px;
+                        }
+                        .selection-actions button {
+                            border: 0;
+                            border-radius: 10px;
+                            padding: 11px 16px;
+                            font-weight: 700;
+                            cursor: pointer;
+                        }
+                        .selection-chat-btn { background: #25D366; color: #fff; }
+                        .selection-clear-btn { background: #e74c3c; color: #fff; }
+                        body.dark-mode #selectionBar {
+                            background: rgba(25,25,25,.98);
+                            border-top-color: #444;
+                        }
+                        @media (max-width: 600px) {
+                            #selectionBar { padding: 9px 10px; }
+                            .selection-bar-content { gap: 8px; }
+                            .selection-actions { flex: 1; }
+                            .selection-actions button { flex: 1; padding: 12px 8px; font-size: 14px; }
+                            .selection-info { font-size: 13px; white-space: nowrap; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+
+            ensureSelectionBar();
+
+            // -------- selection functions --------
+            function loadSelected() {
+                try { const saved = localStorage.getItem(STORAGE_KEYS.SELECTED); if (saved) selectedProducts = JSON.parse(
+                    saved); } catch (e) { selectedProducts = []; }
+                document.querySelectorAll('.product-card').forEach(card => {
+                    const name = card.dataset.name;
+                    const sel = selectedProducts.find(p => p.name === name);
+                    const qtySpan = card.querySelector('.qty-value');
+                    if (sel && qtySpan) qtySpan.textContent = sel.qty || 1;
+                    else if (qtySpan) qtySpan.textContent = '1';
+                });
+                updateSelectionUI();
+            }
+
+            function saveSelected() { localStorage.setItem(STORAGE_KEYS.SELECTED, JSON.stringify(selectedProducts)); }
+
+            function updateSelectionUI() {
+                const cards = document.querySelectorAll('.product-card');
+                cards.forEach(card => {
+                    const name = card.dataset.name;
+                    const sel = selectedProducts.find(p => p.name === name);
+                    card.classList.toggle('selected', !!sel);
+                    const qtySpan = card.querySelector('.qty-value');
+                    if (sel && qtySpan) qtySpan.textContent = sel.qty || 1;
+                    else if (qtySpan) qtySpan.textContent = '1';
+                });
+                const count = selectedProducts.length;
+                selectionCount.textContent = count;
+                selectionBar.classList.toggle('active', count > 0);
+                if (count > 0) {
+                    const names = selectedProducts.map(p => p.name).join(', ');
+                    const total = selectedProducts.reduce((sum, p) => sum + (parseFloat(p.price.replace('$', '')) || 0) * (p
+                        .qty || 1), 0);
+                    contactNameDisplay.textContent = names.length > 30 ? names.substring(0, 30) + '...' : names;
+                    contactPriceDisplay.textContent = `${count} items · $${total.toFixed(2)}`;
+                    contactImage.src = selectedProducts[0].image || 'https://th.bing.com/th/id/OIP.3wF5dXGkLXV9V8i6VjUoJAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3';
+                } else {
+                    contactNameDisplay.textContent = 'No products selected';
+                    contactPriceDisplay.textContent = '0 items';
+                    contactImage.src = 'https://th.bing.com/th/id/OIP.3wF5dXGkLXV9V8i6VjUoJAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3';
+                }
+                updateMessagePreview();
+                saveSelected();
+            }
+
+            function toggleProduct(card) {
+                const name = card.dataset.name,
+                    price = card.dataset.price,
+                    image = card.dataset.image;
+                const qtySpan = card.querySelector('.qty-value');
+                const qty = parseInt(qtySpan.textContent) || 1;
+                const idx = selectedProducts.findIndex(p => p.name === name);
+                if (idx > -1) {
+                    selectedProducts.splice(idx, 1);
+                } else {
+                    selectedProducts.push({ name, price, image, qty });
+                }
+                updateSelectionUI();
+            }
+
+            // -------- quantity controls --------
+            document.addEventListener('click', function(e) {
+                const target = e.target;
+                if (target.classList.contains('qty-minus') || target.classList.contains('qty-plus')) {
+                    const card = target.closest('.product-card');
+                    if (!card) return;
+                    const name = card.dataset.name;
+                    const qtySpan = card.querySelector('.qty-value');
+                    let qty = parseInt(qtySpan.textContent) || 1;
+                    if (target.classList.contains('qty-minus')) qty = Math.max(1, qty - 1);
+                    else qty = Math.min(99, qty + 1);
+                    qtySpan.textContent = qty;
+                    const sel = selectedProducts.find(p => p.name === name);
+                    if (sel) { sel.qty = qty;
+                        saveSelected();
+                        updateSelectionUI(); }
+                }
+            });
+
+            // product card click: toggle selection (but not if clicking qty buttons)
+            document.addEventListener('click', function(e) {
+                const card = e.target.closest('.product-card');
+                if (!card) return;
+                if (e.target.closest('.qty-selector') || e.target.closest('.qty-minus') || e.target.closest(
+                    '.qty-plus')) return;
+                toggleProduct(card);
+            });
+
+            function clearSelection() { selectedProducts = [];
+                updateSelectionUI(); }
+
+            // -------- page navigation --------
+            function showPage(pageId) {
+                homePage.classList.remove('active');
+                contactPage.classList.remove('active');
+                if (pageId === 'home') { homePage.classList.add('active');
+                    localStorage.setItem(STORAGE_KEYS.PAGE, 'home');
+                    setTimeout(triggerReveal, 100); } else if (pageId === 'contact') { contactPage.classList.add('active');
+                    localStorage.setItem(STORAGE_KEYS.PAGE, 'contact'); }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // -------- theme --------
+            function setTheme(theme) {
+                if (theme === 'dark') { document.body.classList.add('dark-mode');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i> <span>Light</span>'; } else { document.body
+                        .classList.remove('dark-mode');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i> <span>Theme</span>'; }
+                localStorage.setItem(STORAGE_KEYS.THEME, theme);
+            }
+            const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+            setTheme(savedTheme);
+            themeToggle.addEventListener('click', () => { setTheme(document.body.classList.contains('dark-mode') ? 'light' :
+                    'dark'); });
+
+            // -------- event listeners --------
+            clearSelectionBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                clearSelection();
+                showPage('home');
+            });
+
+            goToChatBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (selectedProducts.length === 0) {
+                    alert('Please select at least one product.');
+                    return;
+                }
+                showPage('contact');
+            });
+
+            backToHomeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('home');
+            });
+
+            // -------- Home and Contact button navigation --------
+            homeNavBtn.addEventListener('click', (e) => { e.preventDefault();
+                showPage('home'); });
+            contactNavBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (selectedProducts.length === 0) {
+                    alert('Please select at least one product first.');
+                    return;
+                }
+                showPage('contact');
+            });
+
+            // -------- search --------
+            searchInput.addEventListener('input', function() {
+                const q = this.value.toLowerCase().trim();
+                document.querySelectorAll('.product-card').forEach(card => {
+                    const name = card.dataset.name.toLowerCase();
+                    card.style.display = (q === '' || name.includes(q)) ? '' : 'none';
+                });
+            });
+
+            // -------- location: mobile-friendly GPS --------
+            function getLocationAndShare() {
+                if (!navigator.geolocation) {
+                    locStatus.textContent = '📍 GPS not supported';
+                    locStatus.style.color = '#e74c3c';
+                    alert('❌ Your browser does not support location sharing. Please use Chrome, Safari, or Edge.');
+                    return Promise.reject(new Error('Geolocation not supported'));
+                }
+
+                // Phone browsers normally require HTTPS for GPS.
+                if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+                    locStatus.textContent = '🔒 HTTPS required';
+                    locStatus.style.color = '#e67e22';
+                    alert('🔒 Location sharing requires HTTPS. Open this website using its https:// address.');
+                    return Promise.reject(new Error('HTTPS required'));
+                }
+
+                locStatus.textContent = '📍 Getting location...';
+                locStatus.style.color = '#f39c12';
+
+                return new Promise((resolve, reject) => {
+                    navigator.geolocation.getCurrentPosition(
+                        (pos) => {
+                            const { latitude, longitude, accuracy } = pos.coords;
+
+                            userLocation = {
+                                lat: latitude,
+                                lng: longitude,
+                                accuracy: accuracy
+                            };
+
+                            locationShared = true;
+                            locStatus.textContent = '📍 Shared ✓';
+                            locStatus.style.color = '#25D366';
+
+                            console.log('Location shared:', userLocation);
+                            updateMessagePreview();
+
+                            resolve(userLocation);
+                        },
+                        (err) => {
+                            locationShared = false;
+                            userLocation = null;
+
+                            let errorMessage = '';
+
+                            if (err.code === 1) {
+                                errorMessage = '❌ Location permission was denied. Please allow location access in your browser settings and try again.';
+                                locStatus.textContent = '📍 Permission denied';
+                            } else if (err.code === 2) {
+                                errorMessage = '❌ Your phone could not determine your location. Turn on Location/GPS and try again.';
+                                locStatus.textContent = '📍 Location unavailable';
+                            } else if (err.code === 3) {
+                                errorMessage = '❌ Getting your location took too long. Make sure GPS/Location is ON and try again.';
+                                locStatus.textContent = '📍 Location timeout';
+                            } else {
+                                errorMessage = '❌ Unable to get your location. Please try again.';
+                                locStatus.textContent = '📍 Location error';
+                            }
+
+                            locStatus.style.color = '#e74c3c';
+                            console.warn('Geolocation error:', err);
+                            reject(err);
+                        },
+                        {
+                            enableHighAccuracy: true,
+                            timeout: 30000,
+                            maximumAge: 0
+                        }
+                    );
+                });
+            }
+
+            locPermBtn.addEventListener('click', async function(e) {
+                e.preventDefault();
+                try {
+                    await getLocationAndShare();
+                    alert('✅ Location shared successfully! It will be included with your order.');
+                } catch (error) {
+                    console.log('Location was not shared.');
+                }
+            });
+
+            locationBtn.addEventListener('click', async function(e) {
+                e.preventDefault();
+
+                const mapContainer = document.getElementById('mapContainer');
+                if (mapContainer) {
+                    mapContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+
+                if (locationShared && userLocation) {
+                    const mapURL = `https://www.google.com/maps?q=${userLocation.lat},${userLocation.lng}`;
+                    alert(`📍 Location already shared.\n\nLatitude: ${userLocation.lat.toFixed(6)}\nLongitude: ${userLocation.lng.toFixed(6)}\n\n${mapURL}`);
+                    return;
+                }
+
+                try {
+                    await getLocationAndShare();
+                    alert('✅ Location shared successfully!');
+                } catch (error) {
+                    console.log('Location was not shared.');
+                }
+            });
+
+            // -------- Go to Chat button: directly open contact page --------
+            // The bottom bar button is wired above. No delivery popup is required.
+
+            // -------- update message preview --------
+            function updateMessagePreview() {
+                if (selectedProducts.length === 0) {
+                    messagePreview.innerHTML = '<span style="color:var(--text-secondary);">No products selected</span>';
+                    return;
+                }
+
+                const name = document.getElementById('name').value.trim() || 'Customer';
+                const phone = document.getElementById('phone').value.trim() || '+1 437 608 2112';
+                const msg = document.getElementById('msg').value.trim() || '';
+
+                const productLines = selectedProducts.map((p) => {
+                    const qty = p.qty || 1;
+                    return `  ${p.name}  ${qty} item${qty > 1 ? 's' : ''}`;
+                }).join('\n');
+
+                const locMsg = locationShared && userLocation
+                    ? `https://www.google.com/maps?q=${userLocation.lat},${userLocation.lng}`
+                    : 'Location not shared (please provide address in notes)';
+
+                const subtotal = selectedProducts.reduce((sum, p) => {
+                    const price = parseFloat(String(p.price).replace(/[^0-9.]/g, '')) || 0;
+                    return sum + price * (p.qty || 1);
+                }, 0);
+
+                let deliveryCost = 0;
+                let deliveryNote = '';
+
+                if (subtotal >= 50) {
+                    deliveryCost = 5;
+                    deliveryNote = 'Orders $50+ → $5 delivery';
+                } else if (subtotal > 0) {
+                    deliveryCost = subtotal < 30 ? 15 : 10;
+                    deliveryNote = 'Orders under $50 → $10–$15 delivery';
+                }
+
+                const urgent = msg.toLowerCase().includes('urgent') || msg.toLowerCase().includes('same-day');
+                if (urgent) {
+                    deliveryCost = Math.max(deliveryCost, 15);
+                    deliveryNote = 'Urgent/same-day → $15+ delivery';
+                }
+
+                const preview =
+`name : ${name}
+phone : ${phone}
+product :
+${productLines}
+location : ${locMsg}
+message : ${msg || 'No additional notes'}
+Subtotal: $${subtotal.toFixed(2)}
+Delivery: $${deliveryCost.toFixed(2)} (${deliveryNote})
+Total: $${(subtotal + deliveryCost).toFixed(2)}`;
+
+                messagePreview.innerHTML = preview.replace(/\n/g, '<br>');
+            }
+
+            // -------- live preview on form change --------
+            document.getElementById('name').addEventListener('input', updateMessagePreview);
+            document.getElementById('phone').addEventListener('input', updateMessagePreview);
+            document.getElementById('msg').addEventListener('input', updateMessagePreview);
+
+            // -------- contact form: generate customer-friendly order message --------
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                if (selectedProducts.length === 0) {
+                    alert('Please select at least one product.');
+                    return;
+                }
+
+                // Wait for the real GPS result instead of using a fixed delay.
+                if (!locationShared) {
+                    const shareLocation = confirm(
+                        '📍 You have not shared your location.\n\nShare your current location for accurate delivery?\n\nPress OK to share location.'
+                    );
+
+                    if (shareLocation) {
+                        try {
+                            await getLocationAndShare();
+                        } catch (error) {
+                            const continueWithoutLocation = confirm(
+                                '⚠️ Location could not be shared.\n\nDo you want to continue the order without GPS location?'
+                            );
+
+                            if (!continueWithoutLocation) {
+                                return;
+                            }
+                        }
+                    }
+                }
+
+                submitOrder();
+            });
+
+            function submitOrder() {
+                const name = document.getElementById('name').value.trim() || 'Customer';
+                const phone = document.getElementById('phone').value.trim() || '+1 437 608 2112';
+                const msg = document.getElementById('msg').value.trim() || '';
+
+                const productLines = selectedProducts.map((p) => {
+                    const qty = p.qty || 1;
+                    return `  ${p.name}  ${qty} item${qty > 1 ? 's' : ''}`;
+                }).join('\n');
+
+                const subtotal = selectedProducts.reduce((sum, p) => {
+                    const price = parseFloat(String(p.price).replace(/[^0-9.]/g, '')) || 0;
+                    return sum + price * (p.qty || 1);
+                }, 0);
+
+                let deliveryCost = 0;
+                let deliveryNote = '';
+
+                if (subtotal >= 50) {
+                    deliveryCost = 5;
+                    deliveryNote = 'Orders $50+ → $5 delivery';
+                } else if (subtotal > 0) {
+                    deliveryCost = subtotal < 30 ? 15 : 10;
+                    deliveryNote = 'Orders under $50 → $10–$15 delivery';
+                }
+
+                const urgent = msg.toLowerCase().includes('urgent') || msg.toLowerCase().includes('same-day');
+                if (urgent) {
+                    deliveryCost = Math.max(deliveryCost, 15);
+                    deliveryNote = 'Urgent/same-day → $15+ delivery';
+                }
+
+                const locMsg = locationShared && userLocation
+                    ? `https://www.google.com/maps?q=${userLocation.lat},${userLocation.lng}`
+                    : 'Location not shared (please provide address in notes)';
+
+                const total = subtotal + deliveryCost;
+
+                const fullMsg =
+`name : ${name}
+phone : ${phone}
+product :
+${productLines}
+location : ${locMsg}
+message : ${msg || 'No additional notes'}
+Subtotal: $${subtotal.toFixed(2)}
+Delivery: $${deliveryCost.toFixed(2)} (${deliveryNote})
+Total: $${total.toFixed(2)}`;
+
+                const waUrl = `https://wa.me/${FIXED_WHATSAPP}?text=${encodeURIComponent(fullMsg)}`;
+
+                whatsappBtn.innerHTML = '<span class="spinner"></span> Opening...';
+                whatsappBtn.disabled = true;
+
+                alert(
+`✅ Order ready!
+
+${deliveryNote}
+Delivery Cost: $${deliveryCost.toFixed(2)}
+Total: $${total.toFixed(2)}
+
+Location: ${locationShared ? 'Shared successfully ✓' : 'Not shared'}`
+                );
+
+                // Direct navigation works more reliably on mobile browsers than window.open().
+                setTimeout(() => {
+                    window.location.href = waUrl;
+
+                    whatsappBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Send via WhatsApp';
+                    whatsappBtn.disabled = false;
+                }, 300);
+            }
+
+            // -------- reveal animation --------
+            function triggerReveal() {
+                document.querySelectorAll('.reveal').forEach((el, i) => setTimeout(() => el.classList.add('active'), i *
+                50));
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // -------- restore state --------
+            const savedPage = localStorage.getItem(STORAGE_KEYS.PAGE);
+            loadSelected();
+            if (savedPage === 'contact' && selectedProducts.length > 0) showPage('contact');
+            else showPage('home');
+
+            // Initial preview update
+            setTimeout(updateMessagePreview, 200);
+
+            console.log('🔧 SPOT Jobsite Supply loaded. Select products, adjust quantity, order with delivery & location.');
+        })();
+    </script>
+</body>
+</html>
